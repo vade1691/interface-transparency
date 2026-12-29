@@ -397,6 +397,18 @@ public class InterfaceTransparencyPlugin extends Plugin
 			return true;
 		}
 
+		// The message layer (162.39) holds the text of text-entry prompts, such as entering a tag name.
+		// It only counts as a popup while it is visible and actually has content.
+		Widget messages = client.getWidget(Chatbox.MES_LAYER);
+		if (isVisible(messages))
+		{
+			Widget[] content = messages.getDynamicChildren();
+			if (content != null && content.length > 0)
+			{
+				return true;
+			}
+		}
+
 		Widget modal = client.getWidget(Chatbox.CHATMODAL);
 		if (modal == null || modal.isHidden())
 		{
