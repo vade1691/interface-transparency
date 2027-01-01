@@ -397,6 +397,19 @@ public interface InterfaceTransparencyConfig extends Config
 		return 100;
 	}
 
+	@Range(min = 0, max = 100)
+	@ConfigItem(
+		keyName = "minimapLogout",
+		name = "Logout button (%)",
+		description = "The logout button (the X) in the resizable modern layout. Used when 'Use one slider for all' is off.",
+		section = minimapSection,
+		position = 5
+	)
+	default int minimapLogout()
+	{
+		return 100;
+	}
+
 	@ConfigItem(
 		keyName = "showUpdateMessage",
 		name = "Show update message",

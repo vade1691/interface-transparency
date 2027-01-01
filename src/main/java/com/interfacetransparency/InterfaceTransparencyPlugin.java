@@ -37,7 +37,8 @@ import net.runelite.client.plugins.PluginDescriptor;
 public class InterfaceTransparencyPlugin extends Plugin
 {
 	// ---- Resizable modern (ToplevelPreEoc, group 164) ----
-	// There is no stone/icon 10 in this layout's widget tree.
+	// Stone and icon 10 (the logout button, shown as an X) are left out of these lists on purpose:
+	// they have their own slider in the Minimap section (see MODERN_LOGOUT).
 	private static final int[] MODERN_STONES = {
 		ToplevelPreEoc.STONE0, ToplevelPreEoc.STONE1, ToplevelPreEoc.STONE2,
 		ToplevelPreEoc.STONE3, ToplevelPreEoc.STONE4, ToplevelPreEoc.STONE5,
@@ -52,6 +53,12 @@ public class InterfaceTransparencyPlugin extends Plugin
 		ToplevelPreEoc.ICON6, ToplevelPreEoc.ICON7, ToplevelPreEoc.ICON8,
 		ToplevelPreEoc.ICON9, ToplevelPreEoc.ICON11, ToplevelPreEoc.ICON12,
 		ToplevelPreEoc.ICON13
+	};
+
+	// The logout button (the X) in the resizable modern layout: its background and its icon.
+	private static final int[] MODERN_LOGOUT = {
+		ToplevelPreEoc.STONE10,
+		ToplevelPreEoc.ICON10
 	};
 
 	private static final int[] MODERN_BACKGROUND = {
@@ -338,6 +345,7 @@ public class InterfaceTransparencyPlugin extends Plugin
 		applyOrbs(
 			minimap ? config.minimapOpacity() : config.minimapOrbs(),
 			minimap ? config.minimapOpacity() : config.minimapOrbBoxes());
+		apply(MODERN_LOGOUT, minimap ? config.minimapOpacity() : config.minimapLogout(), false);
 		int surround = minimap ? config.minimapOpacity() : config.minimapSurround();
 		apply(MINIMAP_SURROUND, surround, false);
 		apply(MINIMAP_SURROUND_CLASSIC, surround, false);
